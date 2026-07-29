@@ -3,10 +3,10 @@ local cellsize = 20
 local LEN = 20
 
 local timer = 0
-local stepInterval = 0.5
+local stepInterval = 0.2 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
 
 function love.load()
-  grid = {}
+  local grid = {}
   for y = 1, LEN do
     grid[y] = {}
     for x = 1, LEN do
