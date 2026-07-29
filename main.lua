@@ -28,6 +28,13 @@ function love.load()
   grid[10][8] = true
   grid[11][8] = true
 
+  grid[9][11] = true
+  grid[9][12] = true
+  grid[9][13] = true
+  grid[8][13] = true
+  grid[7][12] = true
+  grid[10][11] = true
+
   grid[1][1] = true
   grid[1][2] = true
   grid[2][1] = true
@@ -80,7 +87,7 @@ function stepGrid()
     for i = 1, LEN do
       local gridCount = countNeighbors(j, i)
       local gridCell = grid[j][i]
-      if (gridCell == false and gridCount == 3) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
+      if (gridCell == false and (gridCount == 3 or gridCount == 6)) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
         newGrid[j][i] = true
       else
         newGrid[j][i] = false
