@@ -2,6 +2,9 @@ local cellsize = 20
 
 local LEN = 20
 
+local timer = 0
+local stepInterval = 0.5
+
 function love.load()
   grid = {}
   for y = 1, LEN do
@@ -14,6 +17,16 @@ function love.load()
   grid[5][5] = true
   grid[4][6] = true
   grid[5][4] = true
+  grid[6][5] = true
+  grid[7][5] = true
+  grid[7][6] = true
+
+  grid[7][7] = true
+  grid[8][7] = true
+  grid[9][7] = true
+  grid[9][8] = true
+  grid[10][8] = true
+  grid[11][8] = true
 
   grid[1][1] = true
   grid[1][2] = true
@@ -25,7 +38,11 @@ function love.load()
 end
 
 function love.update(dt)
-  -- Update game state, handle input, etc.
+  timer = timer + dt
+  if timer >= stepInterval then
+    timer = 0
+    stepGrid()
+  end
 end
 
 function love.draw()
