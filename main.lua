@@ -1,3 +1,5 @@
+local cellsize = 20
+
 function love.load()
   grid = {}
   for y = 1, 10 do
@@ -6,6 +8,8 @@ function love.load()
       grid[y][x] = false
     end
   end
+
+  grid[5][5] = true
 end
 
 function love.update(dt)
@@ -13,5 +17,11 @@ function love.update(dt)
 end
 
 function love.draw()
-  love.graphics.print("Hello, automata", 400, 300)
+  love.graphics.setColor(1, 1, 1)
+  for y = 1, 10 do
+    for x = 1, 10 do
+      love.graphics.rectangle(grid[y][x] == true and 'fill' or 'line', (x - 1) * cellsize, (y - 1) * cellsize, cellsize,
+        cellsize)
+    end
+  end
 end
