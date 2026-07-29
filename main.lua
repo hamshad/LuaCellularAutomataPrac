@@ -19,9 +19,9 @@ function love.load()
   grid[1][2] = true
   grid[2][1] = true
 
-  grid[10][10] = true
-  grid[9][10] = true
-  grid[10][9] = true
+  grid[LEN][LEN] = true
+  grid[LEN - 1][LEN] = true
+  grid[LEN][LEN - 1] = true
 end
 
 function love.update(dt)
@@ -38,7 +38,39 @@ function love.draw()
   end
   -- countNeighbors(5, 5)
   -- countNeighbors(1, 1)
-  countNeighbors(10, 10)
+  countNeighbors(LEN, LEN)
+end
+
+function countNeighbors(y, x)
+  local count = 0
+  for dy = -1, 1 do
+    for dx = 1, -1, -1 do
+      if not (dx == 0 and dy == 0) then
+        if y + dy > 0 and y + dy <= LEN and x + dx > 0 and x + dx <= LEN then
+          count = grid[y + dy][x + dx] and count + 1 or count
+        end
+      end
+    end
+  end
+  -- love.graphics.print("count = " .. count, 200, 200)
+  return count
+end
+
+function stepGrid()
+  local newGrid = {}
+  for j = 1, LEN do
+    newGrid[j] = {}
+    for i = 1, LEN do
+      local gridCount = countNeighbors(j, i)
+      local gridCell = grid[j][i]
+      if (gridCell == false and gridCount == 3) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
+        newGrid[j][i] = true
+      else
+        newGrid[j][i] = false
+      end
+    end
+  end
+  grid = newGrid
 end
 
 -- function dumbcountNeighbors(x, y)
@@ -65,19 +97,3 @@ end
 --   end
 --   love.graphics.print("count = " .. count, 200, 200)
 -- end
-
-
-function countNeighbors(y, x)
-  local count = 0
-  for dy = -1, 1 do
-    for dx = 1, -1, -1 do
-      if not (dx == 0 and dy == 0) then
-        if y + dy > 0 and y + dy <= LEN and x + dx > 0 and x + dx <= LEN then
-          count = grid[y + dy][x + dx] and count + 1 or count
-        end
-      end
-    end
-  end
-  -- love.graphics.print("count = " .. count, 200, 200)
-  return count
-end
