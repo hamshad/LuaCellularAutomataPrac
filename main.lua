@@ -1,7 +1,7 @@
 local grid = {}
 
-local LEN = 100
-local CELLSIZE = 10
+local LEN = 20
+local CELLSIZE = 20
 
 local timer = 0
 local stepInterval = 0.2 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
@@ -12,10 +12,21 @@ function love.load()
     resizable = true
   })
   math.randomseed(os.time())
+
+  LEN = 20
   for y = 1, LEN do
     grid[y] = {}
     for x = 1, LEN do
-      grid[y][x] = math.random() > 0.9
+      if x <= LEN / 2 and y <= LEN / 2 then -- top-left
+        grid[y][x] = math.random() > 0.5
+        -- grid[y][x] = y == 3 and x == 5
+      elseif x > LEN / 2 and y <= LEN / 2 then -- top-right
+        grid[y][x] = grid[y][(LEN - x) + 1]
+      elseif x <= LEN / 2 and y > LEN / 2 then -- bottom-left
+        grid[y][x] = grid[(LEN - y) + 1][x]
+      elseif x > LEN / 2 and y > LEN / 2 then  -- bottom-right
+        grid[y][x] = grid[(LEN - y) + 1][(LEN - x) + 1]
+      end
     end
   end
 
