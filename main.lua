@@ -1,14 +1,14 @@
 local grid = {}
 
-local LEN = 200
-local CELLSIZE = 10
+local LEN = 160
+local CELLSIZE = 5
 
 local timer = 0
-local stepInterval = 0.2 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
+local stepInterval = 0.1 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
 
 function love.load()
   love.window.setTitle("Cellular Automata")
-  love.window.setMode(1280, 720, {
+  love.window.setMode(LEN * CELLSIZE, LEN * CELLSIZE, {
     resizable = true
   })
   math.randomseed(os.time())
@@ -29,7 +29,7 @@ function love.load()
 
       -- 2-way mirroing
       if y <= LEN / 2 then     -- top
-        grid[y][x] = math.random() > 0.5
+        grid[y][x] = math.random() > 0.8
       elseif y >= LEN / 2 then -- bottom
         grid[y][x] = grid[(LEN - y) + 1][x]
       end
@@ -85,7 +85,10 @@ function stepGrid()
     for i = 1, LEN do
       local gridCount = countNeighbors(j, i)
       local gridCell = grid[j][i]
-      if (gridCell == false and (gridCount == 3 or gridCount == 6)) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
+      -- Conway's Game of Life - B2S23
+      if (gridCell == false and gridCount == 3) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
+        -- Half Life - B26S23
+        -- if (gridCell == false and (gridCount == 3 or gridCount == 6)) or (gridCell == true and (gridCount == 2 or gridCount == 3)) then
         newGrid[j][i] = true
       else
         newGrid[j][i] = false
