@@ -1,7 +1,7 @@
 local grid = {}
 
-local LEN = 500
-local CELLSIZE = 2
+local LEN = 100
+local CELLSIZE = 10
 
 local timer = 0
 local stepInterval = 0.2 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
@@ -89,7 +89,7 @@ function love.draw()
   end
   -- countNeighbors(5, 5)
   -- countNeighbors(1, 1)
-  countNeighbors(LEN, LEN)
+  -- countNeighbors(LEN, LEN)
 end
 
 function countNeighbors(y, x)
@@ -97,9 +97,11 @@ function countNeighbors(y, x)
   for dy = -1, 1 do
     for dx = 1, -1, -1 do
       if not (dx == 0 and dy == 0) then
-        if y + dy > 0 and y + dy <= LEN and x + dx > 0 and x + dx <= LEN then
-          count = grid[y + dy][x + dx] and count + 1 or count
-        end
+        -- if y + dy > 0 and y + dy <= LEN and x + dx > 0 and x + dx <= LEN then
+        local wrappedY = (((y + dy) - 1) % LEN) + 1
+        local wrappedX = (((x + dx) - 1) % LEN) + 1
+        count = grid[wrappedY][wrappedX] and count + 1 or count
+        -- end
       end
     end
   end
