@@ -1,7 +1,7 @@
 local grid = {}
 
-local LEN = 20
-local CELLSIZE = 20
+local LEN = 200
+local CELLSIZE = 10
 
 local timer = 0
 local stepInterval = 0.2 -- its like percent, if the Love2d works on ~60fps than the dt is 1/60, we are setting to get the percentage of 60 we have completed in a second
@@ -13,70 +13,28 @@ function love.load()
   })
   math.randomseed(os.time())
 
-  LEN = 20
   for y = 1, LEN do
     grid[y] = {}
     for x = 1, LEN do
-      if x <= LEN / 2 and y <= LEN / 2 then -- top-left
+      -- 4-way mirroring
+      -- if x <= LEN / 2 and y <= LEN / 2 then    -- top-left
+      --   grid[y][x] = math.random() > 0.5
+      -- elseif x > LEN / 2 and y <= LEN / 2 then -- top-right
+      --   grid[y][x] = grid[y][(LEN - x) + 1]
+      -- elseif x <= LEN / 2 and y > LEN / 2 then -- bottom-left
+      --   grid[y][x] = grid[(LEN - y) + 1][x]
+      -- elseif x > LEN / 2 and y > LEN / 2 then  -- bottom-right
+      --   grid[y][x] = grid[(LEN - y) + 1][(LEN - x) + 1]
+      -- end
+
+      -- 2-way mirroing
+      if y <= LEN / 2 then     -- top
         grid[y][x] = math.random() > 0.5
-        -- grid[y][x] = y == 3 and x == 5
-      elseif x > LEN / 2 and y <= LEN / 2 then -- top-right
-        grid[y][x] = grid[y][(LEN - x) + 1]
-      elseif x <= LEN / 2 and y > LEN / 2 then -- bottom-left
+      elseif y >= LEN / 2 then -- bottom
         grid[y][x] = grid[(LEN - y) + 1][x]
-      elseif x > LEN / 2 and y > LEN / 2 then  -- bottom-right
-        grid[y][x] = grid[(LEN - y) + 1][(LEN - x) + 1]
       end
     end
   end
-
-  -- grid[5][5] = true
-  -- grid[4][6] = true
-  -- grid[5][4] = true
-  -- grid[6][5] = true
-  -- grid[7][5] = true
-  -- grid[7][6] = true
-
-  -- grid[7][7] = true
-  -- grid[8][7] = true
-  -- grid[9][7] = true
-  -- grid[9][8] = true
-  -- grid[10][8] = true
-  -- grid[11][8] = true
-
-  -- grid[9][11] = true
-  -- grid[9][12] = true
-  -- grid[9][13] = true
-  -- grid[8][13] = true
-  -- grid[7][12] = true
-  -- grid[10][11] = true
-
-  -- grid[15][15] = true
-  -- grid[15][16] = true
-  -- grid[15][17] = true
-  -- grid[16][15] = true
-  -- grid[17][16] = true
-  -- grid[17][17] = true
-  -- grid[17][18] = true
-  -- grid[18][17] = true
-  -- grid[18][18] = true
-  -- grid[18][19] = true
-  -- grid[19][18] = true
-
-  -- grid[30][30] = true
-  -- grid[30][31] = true
-  -- grid[31][30] = true
-  -- grid[32][30] = true
-  -- grid[32][31] = true
-  -- grid[31][30] = true
-
-  -- grid[1][1] = true
-  -- grid[1][2] = true
-  -- grid[2][1] = true
-
-  -- grid[LEN][LEN] = true
-  -- grid[LEN - 1][LEN] = true
-  -- grid[LEN][LEN - 1] = true
 end
 
 function love.update(dt)
